@@ -1,0 +1,19 @@
+# Déploiement Netlify : frontend Angular (site statique) + API NestJS (Netlify Function).
+# La base MongoDB est externe (MongoDB Atlas) : variable MONGODB_URI à définir dans Netlify.
+
+[build]
+  command = "npm ci --prefix backend && npm run build --prefix backend && npm ci --prefix frontend && npm run build --prefix frontend"
+  publish = "frontend/dist/frontend/browser"
+  functions = "backend/netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# L'API est servie par backend/netlify/functions/api.mjs : sa route /api/* est déclarée dans le fichier
+# (export const config) et passe avant les redirections ci-dessous.
+
+# Application Angular monopage : toute autre URL sert index.html (rechargement de /users/:id).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

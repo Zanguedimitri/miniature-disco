@@ -20,7 +20,8 @@ cas de demandes simultanées ou d'erreur pendant le traitement.
 │   └── test/           tests end-to-end des scénarios A à E
 ├── frontend/           interface Angular
 ├── docs/               analyse, conception, documentation technique
-└── docker-compose.yml  MongoDB en replica set
+├── docker-compose.yml  MongoDB en replica set
+└── netlify.toml        déploiement Netlify (voir § 7)
 ```
 
 Documentation :
@@ -169,3 +170,50 @@ curl -s -i -X POST http://localhost:3000/api/payments \
 Codes métier renvoyés dans le champ `error` : `INSUFFICIENT_FUNDS`, `PROCESSING_ERROR`,
 `IDEMPOTENCY_KEY_REUSED`, `PAYMENT_IN_PROGRESS`, `INVALID_IDEMPOTENCY_KEY`, `USER_NOT_FOUND`,
 `PAYMENT_NOT_FOUND`.
+
+## 7. Déploiement gratuit (Netlify + MongoDB Atlas)
+
+Tout le code est hébergé sur **Netlify** : le frontend Angular est servi comme site statique et
+l'API NestJS tourne dans une **Netlify Function** (`backend/netlify/functions/api.mjs`, route
+`/api/*`). Le frontend et l'API partagent le même domaine, il n'y a donc pas de CORS. La base de
+données est hébergée sur **MongoDB Atlas** (offre gratuite M0), qui est toujours en replica set et
+prend donc en charge les transactions.
+
+### 7.1 MongoDB Atlas
+1. Créer un cluster **M0 Free** sur https://cloud.mongodb.com.
+2. *Database Access* : créer un utilisateur avec le rôle « Read and write to any database ».
+3. *Network Access* : autoriser `0.0.0.0/0`. Les fonctions Netlify n'ont pas d'adresse IP fixe.
+4. *Connect → Drivers* : copier l'URI et y ajouter le nom de la base, par exemple
+   `mongodb+srv://<user>:<mot-de-passe>@cluster0.xxxxx.mongodb.net/payments?retryWrites=true&w=majority`.
+
+### 7.2 Netlify
+Toute la configuration est dans `netlify.toml` (build, dossier publié, fonction, redirection SPA).
+
+- **Depuis GitHub** : *Add new site → Import an existing project*, choisir le dépôt et garder les
+  réglages proposés.
+- **Ou en ligne de commande** :
+  ```bash
+  npx netlify-cli login
+  npx netlify-cli init          # crée et lie le site
+  npx netlify-cli deploy --build --prod
+  ```
+
+Variables d'environnement à définir (*Site configuration → Environment variables*) :
+
+| Variable | Valeur |
+|---|---|
+| `MONGODB_URI` | l'URI Atlas ci-dessus |
+| `PAYMENT_FAILURE_SIMULATION` | `true` pour pouvoir montrer le scénario E (optionnel) |
+
+Redéployer après avoir défini les variables, puis vérifier que `https://<site>.netlify.app/api/users`
+renvoie `[]`.
+
+### 7.3 Limites
+- **Démarrage à froid** : le premier appel après une période d'inactivité prend 1 à 3 s, le temps
+  de démarrer Nest et de se connecter à Atlas.
+- **10 s maximum par requête** (offre gratuite), ce qui est largement suffisant pour un paiement.
+- Plusieurs instances de la fonction peuvent s'exécuter en parallèle. La cohérence des paiements
+  n'en dépend pas, car elle est garantie par MongoDB : débit conditionnel atomique, transaction et
+  index unique d'idempotence.
+- L'API n'a pas d'authentification : un tel déploiement convient pour une démonstration, pas pour
+  de vrais fonds.

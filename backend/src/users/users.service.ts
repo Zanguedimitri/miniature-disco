@@ -42,8 +42,15 @@ export class UsersService implements OnModuleInit {
         if ((err as { codeName?: string }).codeName !== 'NamespaceExists') throw err;
       }
     }
-    await db.command({ collMod: 'users', validator: USERS_COLLECTION_VALIDATOR });
-    this.logger.log('Validateur MongoDB installé sur la collection users');
+    try {
+      await db.command({ collMod: 'users', validator: USERS_COLLECTION_VALIDATOR });
+      this.logger.log('Validateur MongoDB installé sur la collection users');
+    } catch (err: unknown) {
+      // Un utilisateur MongoDB « readWrite » (ex. Atlas) n'a pas le droit collMod. Le validateur
+      // a été posé à la création de la collection : on continue sans le réappliquer.
+      if ((err as { codeName?: string }).codeName !== 'Unauthorized') throw err;
+      this.logger.warn('Droit collMod absent : validateur de la collection users non réappliqué');
+    }
   }
 
   async create(dto: CreateUserDto): Promise<UserView> {
