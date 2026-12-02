@@ -1,0 +1,110 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1d2430;
+  --muted: #667085;
+  --border: #e3e6ec;
+  --primary: #0f6e56;
+  --primary-hover: #0b5744;
+  --success-bg: #e7f6ef;
+  --success-text: #0b6b46;
+  --error-bg: #fdecec;
+  --error-text: #a3201c;
+  --pending-bg: #fff6e0;
+  --pending-text: #8a5a00;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+a { color: var(--primary); }
+code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.85em; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.card-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.card-header h2 { margin: 0; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid .card { margin-bottom: 0; }
+.grid + .card { margin-top: 1rem; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+.balance-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.balance-card h2 { margin: 0; }
+.balance-card p { margin: 0.25rem 0 0; }
+.balance { display: flex; flex-direction: column; align-items: flex-end; }
+.balance strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+
+label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+label.inline { flex-direction: row; align-items: center; gap: 0.5rem; }
+label.checkbox { flex-direction: row; align-items: center; gap: 0.5rem; color: var(--text); }
+label.grow { flex: 1; }
+
+input:not([type='checkbox']), select {
+  font: inherit;
+  color: var(--text);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+
+.form-row { display: flex; gap: 0.75rem; align-items: flex-end; flex-wrap: wrap; }
+.form-col { display: flex; flex-direction: column; gap: 0.75rem; }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--primary-hover); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secondary { background: transparent; color: var(--primary); }
+button.secondary:hover:not(:disabled) { background: var(--success-bg); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+
+.muted { color: var(--muted); }
+.hint { font-size: 0.8rem; color: var(--muted); margin: 0; word-break: break-all; }
+.hint.error { color: var(--error-text); margin-top: 0.5rem; }
+
+.alert { padding: 0.75rem 1rem; border-radius: 8px; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.alert--success { background: var(--success-bg); color: var(--success-text); }
+.alert--error { background: var(--error-bg); color: var(--error-text); }
+
+.tag { font-size: 0.75rem; font-weight: 600; }
+
+.badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.badge--succeeded { background: var(--success-bg); color: var(--success-text); }
+.badge--failed { background: var(--error-bg); color: var(--error-text); }
+.badge--pending { background: var(--pending-bg); color: var(--pending-text); }
+
+.results { margin: 0.75rem 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.details { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
+.details dt { color: var(--muted); font-size: 0.85rem; }
+.details dd { margin: 0; word-break: break-all; }
+.details .amount { font-weight: 700; font-size: 1.1rem; }
