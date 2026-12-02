@@ -15,7 +15,7 @@ export const DEFAULT_MONGODB_URI = 'mongodb://localhost:27017/payments?replicaSe
         retryAttempts: 2,
         connectionErrorFactory: (error) => {
           new Logger('MongoDB').error(
-            `Connexion impossible à ${process.env.MONGODB_URI ?? DEFAULT_MONGODB_URI}. ` +
+            'Connexion à MongoDB impossible. ' +
               "L'API a besoin d'un MongoDB en REPLICA SET (transactions). Solutions : " +
               '`docker compose up -d` à la racine, `npm run start:mem` (sans Docker), ' +
               'ou MONGODB_URI vers un replica set existant.',

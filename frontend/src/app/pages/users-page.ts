@@ -37,8 +37,7 @@ import { FcfaPipe } from '../shared/fcfa.pipe';
       </div>
       @if (loadError()) {
         <p class="alert alert--error">{{ loadError() }}</p>
-      }
-      @if (users().length === 0 && !loadError()) {
+      } @else if (users().length === 0) {
         <p class="muted">Aucun utilisateur pour le moment.</p>
       } @else {
         <table>

@@ -3,6 +3,17 @@
 import { handler } from '../../dist/lambda.js';
 
 export default async (req) => {
+  if (!process.env.MONGODB_URI?.trim()) {
+    return Response.json(
+      {
+        statusCode: 503,
+        error: 'SERVICE_UNAVAILABLE',
+        message: 'La base de données n’est pas connectée. Les utilisateurs et les paiements sont indisponibles.',
+      },
+      { status: 503 },
+    );
+  }
+
   const url = new URL(req.url);
 
   const query = {};

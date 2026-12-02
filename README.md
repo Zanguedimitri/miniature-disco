@@ -202,7 +202,7 @@ Variables d'environnement à définir (*Site configuration → Environment varia
 
 | Variable | Valeur |
 |---|---|
-| `MONGODB_URI` | l'URI Atlas ci-dessus |
+| `MONGODB_URI` | l'URI Atlas ci-dessus, avec accès à la portée **Functions** |
 | `PAYMENT_FAILURE_SIMULATION` | `true` pour pouvoir montrer le scénario E (optionnel) |
 
 Redéployer après avoir défini les variables, puis vérifier que `https://<site>.netlify.app/api/users`

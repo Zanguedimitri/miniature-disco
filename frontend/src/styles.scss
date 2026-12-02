@@ -26,6 +26,8 @@ code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-siz
 
 .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 
+app-root:not(:empty) + .startup-fallback { display: none; }
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
