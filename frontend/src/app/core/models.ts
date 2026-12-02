@@ -59,3 +59,9 @@ export interface ApiError {
   message: string | string[];
   payment?: Payment;
 }
+
+export interface SentRequest {
+  request: PaymentRequest;
+  key: string;
+  simulateFailure: boolean;
+}

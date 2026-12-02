@@ -4,15 +4,11 @@ import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ApiService } from '../core/api.service';
-import { Payment, PaymentOutcome, PaymentRequest, PaymentStatus, User } from '../core/models';
+import { Payment, PaymentOutcome, PaymentRequest, PaymentStatus, SentRequest, User } from '../core/models';
 import { FcfaPipe } from '../shared/fcfa.pipe';
 import { StatusBadge } from '../shared/status-badge';
 
-interface SentRequest {
-  request: PaymentRequest;
-  key: string;
-  simulateFailure: boolean;
-}
+
 
 const PAGE_SIZE = 10;
 
